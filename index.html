@@ -1,0 +1,216 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.3">
+  <style type="text/css">
+    body {background-color: #e7ebef}
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'Hiragino Sans'; -webkit-text-stroke: #000000; min-height: 18.0px}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'Hiragino Sans'; -webkit-text-stroke: #000000}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p2"><span class="s1">&lt;html lang="ja"&gt;</span></p>
+<p class="p2"><span class="s1">&lt;head&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;G-ポイント・クイックスキャン&lt;/title&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>body { font-family: sans-serif; max-width: 480px; margin: 0 auto; background: #f0f2f5; color: #333; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>#js-canvas { display: none; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>.container { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; box-sizing: border-box; position: relative; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>.card { background: white; border-radius: 15px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>h1 { color: #667eea; margin: 0 0 5px 0; font-size: 22px; text-align: center; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>.btn { width: 100%; padding: 15px; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>.btn-main { background: #764ba2; color: white; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>.btn-sub { background: #667eea; color: white; padding: 10px; font-size: 14px; margin-top: 10px; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>.input-text { width: 100%; padding: 12px; border-radius: 5px; border: 1px solid #ddd; box-sizing: border-box; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>#qr-video { width: 100%; border-radius: 10px; background: #000; aspect-ratio: 4/3; object-fit: cover; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>/* 通知メッセージのスタイル */</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>#toast {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>background: rgba(0, 0, 0, 0.8); color: white; padding: 20px 40px; border-radius: 50px;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>font-size: 20px; font-weight: bold; z-index: 9999; display: none; pointer-events: none;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 15px rgba(0,0,0,0.3);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>.rank-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
+<p class="p2"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p2"><span class="s1">&lt;body&gt;</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">&lt;div id="js-result"&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1">&lt;canvas id="js-canvas"&gt;&lt;/canvas&gt;</span></p>
+<p class="p2"><span class="s1">&lt;div id="toast"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">&lt;script&gt;</span></p>
+<p class="p2"><span class="s1">let pointData = JSON.parse(localStorage.getItem('pointData') || '{}');</span></p>
+<p class="p2"><span class="s1">let currentCircle = localStorage.getItem('currentCircle') || '';</span></p>
+<p class="p2"><span class="s1">let videoStream = null;</span></p>
+<p class="p2"><span class="s1">let scanning = false;</span></p>
+<p class="p2"><span class="s1">let isLocked = false;</span></p>
+<p class="p2"><span class="s1">let lastCode = "";</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">// --- 効果音 ---</span></p>
+<p class="p2"><span class="s1">function playSound() {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>try {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>const audioContext = new (window.AudioContext || window.webkitAudioContext)();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>const osc = audioContext.createOscillator();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>const gain = audioContext.createGain();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>osc.connect(gain);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>gain.connect(audioContext.destination);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>osc.frequency.setValueAtTime(800, audioContext.currentTime);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>osc.frequency.exponentialRampToValueAtTime(1200, audioContext.currentTime + 0.1);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>gain.gain.setValueAtTime(0.3, audioContext.currentTime);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>osc.start();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>osc.stop(audioContext.currentTime + 0.3);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>} catch(e) { console.log("Sound error"); }</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">// --- 通知表示 ---</span></p>
+<p class="p2"><span class="s1">function showToast(text, color = "white") {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const t = document.getElementById('toast');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>t.innerText = text;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>t.style.color = color;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>t.style.display = "block";</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>setTimeout(() =&gt; { t.style.display = "none"; }, 1200);</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">// --- ランキング表示用HTML ---</span></p>
+<p class="p2"><span class="s1">function getRankList() {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const counts = {};</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>Object.values(pointData).forEach(u =&gt; {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>Object.keys(u.circles).forEach(c =&gt; { counts[c] = (counts[c] || 0) + 1; });</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const sorted = Object.entries(counts).sort((a,b) =&gt; b[1] - a[1]);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if(sorted.length === 0) return "&lt;p style='font-size:12px;color:#999'&gt;データなし&lt;/p&gt;";</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>return sorted.map((it, i) =&gt; `&lt;div class="rank-item"&gt;&lt;span&gt;${i+1}位 ${it[0]}&lt;/span&gt;&lt;span&gt;${it[1]}人&lt;/span&gt;&lt;/div&gt;`).join('');</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">// --- メイン画面 ---</span></p>
+<p class="p2"><span class="s1">function renderMain() {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('js-result').innerHTML = `</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="container"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="card"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h1&gt;G-ポイントシステム&lt;/h1&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;p style="text-align:center; font-size:14px; color:#666;"&gt;サークル：&lt;b&gt;${currentCircle || '未設定'}&lt;/b&gt;&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="card"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h2&gt;🔥 来場者ランキング&lt;/h2&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>${getRankList()}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="card"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button onclick="openScanner()" class="btn btn-main" ${!currentCircle ? 'disabled' : ''}&gt;スキャン開始&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="card"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="c-name" class="input-text" placeholder="サークル名を入力" value="${currentCircle}"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button onclick="setCircle()" class="btn btn-sub"&gt;サークル名を保存&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div style="display:flex; gap:10px; margin-top:10px;"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onclick="downloadData()" style="flex:1; padding:5px; font-size:12px;"&gt;データ保存&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;button onclick="resetData()" style="flex:1; padding:5px; font-size:12px; color:red;"&gt;消去&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>`;</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">function setCircle() {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const val = document.getElementById('c-name').value.trim();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if(val) { currentCircle = val; localStorage.setItem('currentCircle', val); renderMain(); }</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">// --- スキャン画面 ---</span></p>
+<p class="p2"><span class="s1">async function openScanner() {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('js-result').innerHTML = `</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="container"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="card" style="text-align:center;"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;h2 style="margin:0;"&gt;スキャンモード実行中&lt;/h2&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;p style="font-size:12px; color:#666;"&gt;${currentCircle}&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="card" style="padding:10px; position:relative;"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;video id="qr-video" playsinline&gt;&lt;/video&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button onclick="closeScanner()" class="btn" style="background:#666; color:white;"&gt;終了して戻る&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>try {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>const video = document.getElementById('qr-video');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>videoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>video.srcObject = videoStream;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>video.play();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>scanning = true;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>requestAnimationFrame(loop);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>} catch(e) { alert("カメラが起動できません: " + e); renderMain(); }</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">function closeScanner() {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>scanning = false;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if(videoStream) videoStream.getTracks().forEach(t =&gt; t.stop());</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>renderMain();</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">function loop() {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if(!scanning) return;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const video = document.getElementById('qr-video');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if(video &amp;&amp; video.readyState === video.HAVE_ENOUGH_DATA &amp;&amp; !isLocked) {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>const cvs = document.getElementById('js-canvas');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>const ctx = cvs.getContext('2d');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>cvs.width = video.videoWidth;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>cvs.height = video.videoHeight;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>ctx.drawImage(video, 0, 0, cvs.width, cvs.height);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>const img = ctx.getImageData(0, 0, cvs.width, cvs.height);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>const code = jsQR(img.data, img.width, img.height);</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>if(code &amp;&amp; code.data !== lastCode) {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>handleScan(code.data);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>} else if (!code) {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>lastCode = ""; // QRが外れたらリセット</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>requestAnimationFrame(loop);</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">function handleScan(id) {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>isLocked = true;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if(!pointData[id]) pointData[id] = { circles: {} };</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if(pointData[id].circles[currentCircle]) {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>showToast("済み", "#ff6666");</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>} else {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>pointData[id].circles[currentCircle] = true;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>localStorage.setItem('pointData', JSON.stringify(pointData));</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>playSound();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>showToast("付与完了！", "#44ff44");</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>lastCode = id;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>setTimeout(() =&gt; { isLocked = false; }, 1500); // 連続防止</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">function downloadData() {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const blob = new Blob([JSON.stringify(pointData)], {type:'application/json'});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const a = document.createElement('a');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>a.href = URL.createObjectURL(blob);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>a.download = "points.json";</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>a.click();</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">function resetData() {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if(confirm("全消去しますか？")) { localStorage.removeItem('pointData'); pointData={}; renderMain(); }</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">renderMain();</span></p>
+<p class="p2"><span class="s1">&lt;/script&gt;</span></p>
+<p class="p2"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p2"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
